@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Binance Futures Calculator</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=Jaldi&family=Poppins&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Binance PNL</h1>
+
+    <!-- Input Fields -->
+<div class="input-group copy-group">
+  <label for="coinName">Coin Name :</label>
+  <div class="input-wrapper">
+    <input type="text" id="coinName" />
+    <button type="button" id="copyCoinBtn" class="copy-btn">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div>
+</div>
+
+    <div class="input-group">
+      <label for="referralCode">Custom Referral Code :</label>
+      <input type="text" id="referralCode" placeholder="WhalesPump" />
+    </div>
+
+    <div class="input-group">
+      <label for="referralOption">Select Referral :</label>
+      <select id="referralOption">
+        <option value="">Select</option>
+        
+        <option value="WhalesPump">WhalesPump</option>
+        
+        
+        
+        <option value="SumonTraderBD">SumonTraderBD</option>
+        
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="entryPrice">Entry Price :</label>
+      <input type="number" id="entryPrice" step="any" />
+    </div>
+
+    <div class="input-group">
+      <label for="exitPrice">Market Price :</label>
+      <input type="number" id="exitPrice" step="any" />
+    </div>
+
+    <div class="input-group">
+      <label for="positionType">Position Type :</label>
+      <select id="positionType">
+        <option value="long">Long</option>
+        <option value="short">Short</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="leverage">Leverage :</label>
+      <input type="number" id="leverage" step="any" />
+    </div>
+
+    <button class="btn" onclick="calculate()">Calculate</button>
+
+    <!-- ✅ Image Preview Section -->
+    <div class="image-card" id="imageCard" style="display: none;">
+
+      <!-- ✅ crossorigin added for PNG export -->
+
+      <img id="resultImage" src="./images/image.png" alt="Result Preview" crossorigin="anonymous" />
+
+      <div class="roi-overlay" id="roiOverlay">-</div>
+      <div id="valEntry" class="value-entry">-</div>
+      <div id="valExit" class="value-exit">-</div>
+      <div id="valType" class="value-type">-</div>
+      <div id="valLev" class="value-lev">-</div>
+      <div id="valCoin" class="value-coin">-</div>
+      <div id="valReferral" class="value-referral">-</div>
+      <div id="qrContainer" class="qr-code"></div>
+    </div>
+
+    <!-- ✅ Button Group -->
+
+    <div id="actionButtons" class="button-row" style="display: none;">
+      <button id="downloadBtn" class="download-btn" onclick="triggerDownload()">
+        <i class="fas fa-download"></i> Download
+      </button>
+      <button onclick="saveCoinDataIndexedDB()" class="download-btn save">
+        <i class="fas fa-save"></i> Save
+      </button>
+      <button onclick="resetCoinDataIndexedDB()" class="download-btn reset">
+        <i class="fas fa-trash"></i> Reset
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  
+</body>
+</html>
+
